@@ -23,7 +23,7 @@ button{padding:15px 20px;font-size:18px;background:#f5c518;border:0;border-radiu
 <div id="r"></div>
 <div id="box"></div>
 <script>
-const KEY="6f7a2b8c9d0e1f2a3b4c5d6e7f8a9b0c";
+const KEY="25b923489943d01ab89cb3517b6a7651";
 async function go(){
 let q=document.getElementById("q").value;
 let d=await (await fetch("https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q))).json();
