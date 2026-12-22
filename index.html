@@ -2,28 +2,55 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موقع فيلم</title>
 <style>
 body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
-input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:0;font-size:16px}
+input{width:65%;max-width:350px;padding:12px;border-radius:10px;border:0;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
 .card{background:#222;padding:10px;border-radius:15px}
 .card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-button{background:#ffc107;border:0;padding:10px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+button{background:#ffc107;border:0;padding:12px 18px;border-radius:10px;font-size:16px}
 </style>
 </head>
 <body>
 <h1>🎬 موقع فيلم</h1>
 <p>ابحث عن أي فيلم في العالم، بالعربي أو الإنجليزي</p>
-<input type="text" id="search" placeholder="اكتب اسم الفيلم واضغط Enter...">
+<input id="q" placeholder="اكتب اسم الفيلم">
+<button onclick="searchMovie()">بحث</button>
 <div class="grid" id="movies"></div>
 <script>
-let films=[
-{name:"John Wick 4",year:"2023",img:"https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/John_Wick_-_Chapter_4_promotional_poster.jpg/250px-John_Wick_-_Chapter_4_promotional_poster.jpg",url:"https://www.youtube.com/watch?v=qEVUtrk8_B4"},
-{name:"Deadpool & Wolverine",year:"2024",img:"https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Deadpool_%26_Wolverine_poster.jpg/250px-Deadpool_%26_Wolverine_poster.jpg",url:"https://www.youtube.com/watch?v=73_1biulkYk"},
-{name:"Dune: Part Two",year:"2024",img:"https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Dune_Part_Two_poster.jpeg/250px-Dune_Part_Two_poster.jpeg",url:"https://www.youtube.com/watch?v=Way9Dexny3w"},
-{name:"The Conjuring",year:"2013",img:"https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg",url:"https://www.youtube.com/watch?v=k10ETZ41q5o"},
-{name:"The Godfather",year:"1972",img:"https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg",url:"https://www.youtube.com/watch?v=Ew9ngL1GZvs"},
-{name:"Face/Off",year:"1997",img:"https://upload.wikimedia.org/wikipedia/en/1/1c/FaceOff_poster.jpg",url:"https://www.youtube.com/watch?v=3zebJ_NoduE"},
-{name:"The Score",year:"2001",img:"https://en.wikipedia.org/wiki/Special:FilePath/The_Score_film.jpg",url
+var films=[
+["John Wick 4","2023","https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/John_Wick_-_Chapter_4_promotional_poster.jpg/250px-John_Wick_-_Chapter_4_promotional_poster.jpg"],
+["Dune: Part Two","2024","https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Dune_Part_Two_poster.jpeg/250px-Dune_Part_Two_poster.jpeg"],
+["The Conjuring","2013","https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg"],
+["The Godfather","1972","https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg"]
+];
+function show(list){
+var h="";
+for(var i=0;i<list.length;i++){
+h+='<div class="card"><img src="'+list[i][2]+'"><h3>'+list[i][0]+'</h3><p>'+list[i][1]+'</p></div>';
+}
+document.getElementById("movies").innerHTML=h||"<p>مفيش نتائج، جرب الاسم بالإنجليزي</p>";
+}
+function gotData(d){
+var list=[];
+for(var i=0;i<d.results.length;i++){
+var m=d.results[i];
+list.push([m.trackName,(m.releaseDate||"").slice(0,4),(m.artworkUrl100||"").replace("100x100","600x600")]);
+}
+show(list);
+}
+function searchMovie(){
+var q=document.getElementById("q").value.trim();
+if(!q){show(films);return;}
+document.getElementById("movies").innerHTML="<p>بدور...</p>";
+var s=document.createElement("script");
+s.src="https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=movie&entity=movie&country=US&limit=24&callback=gotData";
+document.body.appendChild(s);
+}
+document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")searchMovie();});
+show(films);
+</script>
+</body>
+</html>
