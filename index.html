@@ -20,10 +20,10 @@ button{background:#ffc107;border:0;padding:10px 20px;border-radius:10px;font-siz
 <div class="grid" id="movies"></div>
 <script>
 let films=[
-{name:"John Wick 4",year:"2023",img:"https://picsum.photos/300/400?random=1",url:"https://www.youtube.com/watch?v=qEVUtrk8_B4"},
-{name:"Deadpool & Wolverine",year:"2024",img:"https://picsum.photos/300/400?random=2",url:"https://www.youtube.com/watch?v=73_1biulkYk"},
-{name:"Dune: Part Two",year:"2024",img:"https://picsum.photos/300/400?random=3",url:"https://www.youtube.com/watch?v=Way9Dexny3w"},
-{name:"The Conjuring",year:"2013",img:"https://picsum.photos/300/400?random=4",url:"https://www.youtube.com/watch?v=k10ETZ41q5o"}
+{name:"John Wick 4",year:"2023",img:"https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/John_Wick_-_Chapter_4_promotional_poster.jpg/250px-John_Wick_-_Chapter_4_promotional_poster.jpg",url:"https://www.youtube.com/watch?v=qEVUtrk8_B4"},
+{name:"Deadpool & Wolverine",year:"2024",img:"https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Deadpool_%26_Wolverine_poster.jpg/250px-Deadpool_%26_Wolverine_poster.jpg",url:"https://www.youtube.com/watch?v=73_1biulkYk"},
+{name:"Dune: Part Two",year:"2024",img:"https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Dune_Part_Two_poster.jpeg/250px-Dune_Part_Two_poster.jpeg",url:"https://www.youtube.com/watch?v=Way9Dexny3w"},
+{name:"The Conjuring",year:"2013",img:"https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg",url:"https://www.youtube.com/watch?v=k10ETZ41q5o"}
 ];
 function show(list){
 document.getElementById("movies").innerHTML=list.map(f=>`<div class="card"><img src="${f.img}"><h3>${f.name}</h3><p>${f.year}</p><button onclick="window.open('${f.url}')">▶ شاهد الإعلان</button></div>`).join("");
