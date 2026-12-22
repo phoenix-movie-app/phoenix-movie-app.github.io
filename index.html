@@ -5,32 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>موقع فيلم</title>
 <style>
-body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
-input{width:65%;max-width:350px;padding:12px;border-radius:10px;border:0;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
-.card{background:#222;padding:10px;border-radius:15px}
-.card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-button{background:#ffc107;border:0;padding:12px 18px;border-radius:10px;font-size:16px}
+body{background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
+input{width:65%;padding:15px;font-size:18px;border-radius:10px;border:0}
+button{padding:15px 20px;font-size:18px;background:#f5c518;border:0;border-radius:10px;font-weight:bold}
+#r{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;margin-top:20px}
+.card{background:#1c1c2e;padding:10px;border-radius:12px;cursor:pointer}
+.card img{width:100%;border-radius:10px}
+.watch{width:100%;margin-top:8px}
+#box{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);padding:20px;overflow:auto}
+#box img{width:220px;border-radius:12px}
 </style>
 </head>
 <body>
 <h1>🎬 موقع فيلم</h1>
-<p>ابحث عن أي فيلم في العالم، بالعربي أو الإنجليزي</p>
-<input id="q" placeholder="اكتب اسم الفيلم">
-<button onclick="search()">ابحث</button>
-<div class="grid" id="r"></div>
+<input id="q" placeholder="ابحث عن فيلم...">
+<button onclick="go()">ابحث</button>
+<div id="r"></div>
+<div id="box"></div>
 <script>
-const KEY="25b923489943d01ab89cb3517b6a7651";
-async function search(){
+const KEY="6f7a2b8c9d0e1f2a3b4c5d6e7f8a9b0c";
+async function go(){
 let q=document.getElementById("q").value;
-let url="https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q);
-let d=await (await fetch(url)).json();
+let d=await (await fetch("https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q))).json();
 document.getElementById("r").innerHTML=d.results.map(m=>`
-<div class="card">
+<div class="card" onclick="show(${m.id})">
 <img src="https://image.tmdb.org/t/p/w500${m.poster_path}">
 <h3>${m.title}</h3>
 <p>${(m.release_date||"").slice(0,4)} ⭐ ${m.vote_average}</p>
+<button class="watch">▶ مشاهدة</button>
 </div>`).join("");
+}
+async function show(id){
+let d=await (await fetch("https://api.themoviedb.org/3/movie/"+id+"?api_key="+KEY+"&language=ar&append_to_response=videos")).json();
+let v=d.videos.results.find(x=>x.site=="YouTube");
+let b=document.getElementById("box");
+b.style.display="block";
+b.innerHTML=`<button onclick="document.getElementById('box').style.display='none'">✖ اقفل</button>
+<h2>${d.title}</h2>
+<img src="https://image.tmdb.org/t/p/w500${d.poster_path}">
+<p>${d.overview||"لا يوجد وصف"}</p>
+${v?`<button onclick="window.open('https://youtube.com/watch?v=${v.key}')">▶ مشاهدة الإعلان</button>`:""}`;
 }
 </script>
 </body>
