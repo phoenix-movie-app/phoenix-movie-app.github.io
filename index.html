@@ -12,8 +12,9 @@ button{padding:15px 20px;font-size:18px;background:#f5c518;border:0;border-radiu
 .card{background:#1c1c2e;padding:10px;border-radius:12px;cursor:pointer}
 .card img{width:100%;border-radius:10px}
 .watch{width:100%;margin-top:8px}
-#box{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);padding:20px;overflow:auto}
-#box img{width:220px;border-radius:12px}
+#box{display:none;position:fixed;inset:0;background:#0f0f1a;z-index:9;padding:20px;overflow:auto}
+#box img{width:180px;border-radius:12px}
+.big{width:90%;font-size:22px;margin:15px 0}
 </style>
 </head>
 <body>
@@ -42,8 +43,9 @@ b.style.display="block";
 b.innerHTML=`<button onclick="document.getElementById('box').style.display='none'">✖ اقفل</button>
 <h2>${d.title}</h2>
 <img src="https://image.tmdb.org/t/p/w500${d.poster_path}">
-<p>${d.overview||"لا يوجد وصف"}</p>
-<button onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${d.original_title} trailer'))">▶ مشاهدة الإعلان</button>`;
+<br>
+<button class="big" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${d.original_title} trailer'))">▶ مشاهدة الإعلان</button>
+<p>${d.overview||"لا يوجد وصف"}</p>`;
 }
 </script>
 </body>
