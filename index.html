@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>موقع فيلم</title>
 <style>
 body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
@@ -17,40 +17,21 @@ button{background:#ffc107;border:0;padding:12px 18px;border-radius:10px;font-siz
 <h1>🎬 موقع فيلم</h1>
 <p>ابحث عن أي فيلم في العالم، بالعربي أو الإنجليزي</p>
 <input id="q" placeholder="اكتب اسم الفيلم">
-<button onclick="searchMovie()">بحث</button>
-<div class="grid" id="movies"></div>
+<button onclick="search()">ابحث</button>
+<div class="grid" id="r"></div>
 <script>
-var films=[
-["John Wick 4","2023","https://upload.wikimedia.org/wikipedia/en/thumb/d/d0/John_Wick_-_Chapter_4_promotional_poster.jpg/250px-John_Wick_-_Chapter_4_promotional_poster.jpg"],
-["Dune: Part Two","2024","https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Dune_Part_Two_poster.jpeg/250px-Dune_Part_Two_poster.jpeg"],
-["The Conjuring","2013","https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg"],
-["The Godfather","1972","https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg"]
-];
-function show(list){
-var h="";
-for(var i=0;i<list.length;i++){
-h+='<div class="card"><img src="'+list[i][2]+'"><h3>'+list[i][0]+'</h3><p>'+list[i][1]+'</p></div>';
+const KEY="ضع_المفتاح_هنا";
+async function search(){
+let q=document.getElementById("q").value;
+let url="https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q);
+let d=await (await fetch(url)).json();
+document.getElementById("r").innerHTML=d.results.map(m=>`
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500${m.poster_path}">
+<h3>${m.title}</h3>
+<p>${(m.release_date||"").slice(0,4)} ⭐ ${m.vote_average}</p>
+</div>`).join("");
 }
-document.getElementById("movies").innerHTML=h||"<p>مفيش نتائج، جرب الاسم بالإنجليزي</p>";
-}
-function gotData(d){
-var list=[];
-for(var i=0;i<d.results.length;i++){
-var m=d.results[i];
-list.push([m.trackName,(m.releaseDate||"").slice(0,4),(m.artworkUrl100||"").replace("100x100","600x600")]);
-}
-show(list);
-}
-function searchMovie(){
-var q=document.getElementById("q").value.trim();
-if(!q){show(films);return;}
-document.getElementById("movies").innerHTML="<p>بدور...</p>";
-var s=document.createElement("script");
-s.src="https://itunes.apple.com/search?term="+encodeURIComponent(q)+"&media=movie&entity=movie&country=US&limit=24&callback=gotData";
-document.body.appendChild(s);
-}
-document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")searchMovie();});
-show(films);
 </script>
 </body>
 </html>
