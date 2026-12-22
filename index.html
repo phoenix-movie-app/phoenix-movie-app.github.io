@@ -15,8 +15,8 @@ button{background:#ffc107;border:0;padding:10px 20px;border-radius:10px;font-siz
 </head>
 <body>
 <h1>🎬 موقع فيلم</h1>
-<p>أهلاً بيك في موقعي الجديد</p>
-<input type="text" id="search" placeholder="ابحث عن فيلم..." onkeyup="searchMovie()">
+<p>ابحث عن أي فيلم في العالم</p>
+<input type="text" id="search" placeholder="اكتب اسم الفيلم واضغط Enter...">
 <div class="grid" id="movies"></div>
 <script>
 let films=[
@@ -25,17 +25,4 @@ let films=[
 {name:"Dune: Part Two",year:"2024",img:"https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Dune_Part_Two_poster.jpeg/250px-Dune_Part_Two_poster.jpeg",url:"https://www.youtube.com/watch?v=Way9Dexny3w"},
 {name:"The Conjuring",year:"2013",img:"https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg",url:"https://www.youtube.com/watch?v=k10ETZ41q5o"},
 {name:"The Godfather",year:"1972",img:"https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg",url:"https://www.youtube.com/watch?v=Ew9ngL1GZvs"},
-{name:"Face/Off",year:"1997",img:"https://upload.wikimedia.org/wikipedia/en/1/1c/FaceOff_poster.jpg",url:"https://www.youtube.com/watch?v=3zebJ_NoduE"},
-{name:"The Score",year:"2001",img:"https://en.wikipedia.org/wiki/Special:FilePath/The_Score_film.jpg",url:"https://www.youtube.com/watch?v=4DE0aQnYDH8"}
-];
-function show(list){
-document.getElementById("movies").innerHTML=list.map(f=>`<div class="card"><img src="${f.img}"><h3>${f.name}</h3><p>${f.year}</p><button onclick="window.open('${f.url}')">▶ شاهد الإعلان</button></div>`).join("");
-}
-function searchMovie(){
-let q=document.getElementById("search").value.toLowerCase();
-show(films.filter(f=>f.name.toLowerCase().includes(q)));
-}
-show(films);
-</script>
-</body>
-</html>
+{name:"Face/Off",year:"1997",img:"https
