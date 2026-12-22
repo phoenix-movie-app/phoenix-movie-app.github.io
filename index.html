@@ -36,15 +36,14 @@ document.getElementById("r").innerHTML=d.results.map(m=>`
 </div>`).join("");
 }
 async function show(id){
-let d=await (await fetch("https://api.themoviedb.org/3/movie/"+id+"?api_key="+KEY+"&language=ar&append_to_response=videos&include_video_language=en,ar,null")).json();
-let v=d.videos.results.find(x=>x.site=="YouTube");
+let d=await (await fetch("https://api.themoviedb.org/3/movie/"+id+"?api_key="+KEY+"&language=ar")).json();
 let b=document.getElementById("box");
 b.style.display="block";
 b.innerHTML=`<button onclick="document.getElementById('box').style.display='none'">✖ اقفل</button>
 <h2>${d.title}</h2>
 <img src="https://image.tmdb.org/t/p/w500${d.poster_path}">
 <p>${d.overview||"لا يوجد وصف"}</p>
-${v?`<button onclick="window.open('https://youtube.com/watch?v=${v.key}')">▶ مشاهدة الإعلان</button>`:""}`;
+<button onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${d.original_title} trailer'))">▶ مشاهدة الإعلان</button>`;
 }
 </script>
 </body>
