@@ -1,4 +1,3 @@
- 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,15 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>موقع فيلم</title>
 <style>
-body{background:#0f0f0f;color:#fff;font-family:Arial;text-align:center;padding:20px;margin:0}
-h1{color:#ffcc00;font-size:32px}
-input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:none;font-size:16px;margin:15px 0}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
-.card{background:#222;padding:10px;border-radius:15px;width:160px}
+body{background:#111;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
+input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px}
+.card{background:#222;padding:10px;border-radius:15px}
 .card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-.card h3{font-size:16px;margin:10px 0 5px}
-.card p{color:#aaa;font-size:13px}
-.card button{background:#ffcc00;border:none;padding:8px 15px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+button{background:#ffc107;border:0;padding:10px 20px;border-radius:10px;font-size:16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -24,20 +20,19 @@ input{width:90%;max-width:400px;padding:12px;border-radius:10px;border:none;font
 <div class="grid" id="movies"></div>
 <script>
 let films=[
-{name:"فيلم أكشن",year:"2026",img:"https://picsum.photos/300/400?random=1"},
-{name:"فيلم كوميدي",year:"2025",img:"https://picsum.photos/300/400?random=2"},
-{name:"فيلم دراما",year:"2024",img:"https://picsum.photos/300/400?random=3"},
-{name:"فيلم رعب",year:"2023",img:"https://picsum.photos/300/400?random=4"}
+{name:"John Wick 4",year:"2023",img:"https://picsum.photos/300/400?random=1",url:"https://www.youtube.com/watch?v=qEVUtrk8_B4"},
+{name:"Deadpool & Wolverine",year:"2024",img:"https://picsum.photos/300/400?random=2",url:"https://www.youtube.com/watch?v=73_1biulkYk"},
+{name:"Dune: Part Two",year:"2024",img:"https://picsum.photos/300/400?random=3",url:"https://www.youtube.com/watch?v=Way9Dexny3w"},
+{name:"The Conjuring",year:"2013",img:"https://picsum.photos/300/400?random=4",url:"https://www.youtube.com/watch?v=k10ETZ41q5o"}
 ];
 function show(list){
-document.getElementById("movies").innerHTML=list.map(f=>`<div class="card"><img src="${f.img}"><h3>${f.name}</h3><p>${f.year}</p><button onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${f.name} فيلم كامل'))">▶ مشاهدة</button></div>`).join("");
+document.getElementById("movies").innerHTML=list.map(f=>`<div class="card"><img src="${f.img}"><h3>${f.name}</h3><p>${f.year}</p><button onclick="window.open('${f.url}')">▶ شاهد الإعلان</button></div>`).join("");
 }
 function searchMovie(){
-let q=document.getElementById("search").value;
-show(films.filter(f=>f.name.includes(q)));
+let q=document.getElementById("search").value.toLowerCase();
+show(films.filter(f=>f.name.toLowerCase().includes(q)));
 }
 show(films);
 </script>
 </body>
 </html>
- 
