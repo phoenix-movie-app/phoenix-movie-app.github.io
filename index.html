@@ -8,7 +8,8 @@
 body{background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;margin:0;padding:20px}
 input{width:65%;padding:15px;font-size:18px;border-radius:10px;border:0}
 button{padding:15px 20px;font-size:18px;background:#f5c518;border:0;border-radius:10px;font-weight:bold}
-#r{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;margin-top:20px}
+#luck{width:95%;font-size:24px;margin:15px 0;background:#e50914;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;margin-top:15px}
 .card{background:#1c1c2e;padding:10px;border-radius:12px;cursor:pointer}
 .card img{width:100%;border-radius:10px}
 .watch{width:100%;margin-top:8px}
@@ -19,22 +20,41 @@ button{padding:15px 20px;font-size:18px;background:#f5c518;border:0;border-radiu
 </head>
 <body>
 <h1>🎬 موقع فيلم</h1>
+<button id="luck" onclick="luck()">🎲 اختارلي فيلم الليلة</button>
 <input id="q" placeholder="ابحث عن فيلم...">
 <button onclick="go()">ابحث</button>
-<div id="r"></div>
+<h2>⭐ ترشيحاتي ليك</h2>
+<div id="picks" class="grid"></div>
+<h2>🔥 مشهور دلوقتي</h2>
+<div id="r" class="grid"></div>
 <div id="box"></div>
 <script>
 const KEY="25b923489943d01ab89cb3517b6a7651";
-async function go(){
-let q=document.getElementById("q").value;
-let d=await (await fetch("https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q))).json();
-document.getElementById("r").innerHTML=d.results.map(m=>`
+function cards(list){
+return list.map(m=>`
 <div class="card" onclick="show(${m.id})">
 <img src="https://image.tmdb.org/t/p/w500${m.poster_path}">
 <h3>${m.title}</h3>
 <p>${(m.release_date||"").slice(0,4)} ⭐ ${m.vote_average}</p>
 <button class="watch">▶ مشاهدة</button>
 </div>`).join("");
+}
+async function home(){
+let a=await (await fetch("https://api.themoviedb.org/3/movie/top_rated?api_key="+KEY+"&language=ar")).json();
+document.getElementById("picks").innerHTML=cards(a.results.slice(0,10));
+let d=await (await fetch("https://api.themoviedb.org/3/movie/popular?api_key="+KEY+"&language=ar")).json();
+document.getElementById("r").innerHTML=cards(d.results);
+}
+async function go(){
+let q=document.getElementById("q").value;
+let d=await (await fetch("https://api.themoviedb.org/3/search/movie?api_key="+KEY+"&language=ar&query="+encodeURIComponent(q))).json();
+document.getElementById("r").innerHTML=cards(d.results);
+window.scrollTo(0,document.body.scrollHeight);
+}
+async function luck(){
+let page=Math.floor(Math.random()*5)+1;
+let d=await (await fetch("https://api.themoviedb.org/3/movie/popular?api_key="+KEY+"&language=ar&page="+page)).json();
+show(d.results[Math.floor(Math.random()*d.results.length)].id);
 }
 async function show(id){
 let d=await (await fetch("https://api.themoviedb.org/3/movie/"+id+"?api_key="+KEY+"&language=ar")).json();
@@ -45,8 +65,10 @@ b.innerHTML=`<button onclick="document.getElementById('box').style.display='none
 <img src="https://image.tmdb.org/t/p/w500${d.poster_path}">
 <br>
 <button class="big" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${d.original_title} trailer'))">▶ مشاهدة الإعلان</button>
+<button class="big" onclick="luck()">🎲 لا، فيلم تاني</button>
 <p>${d.overview||"لا يوجد وصف"}</p>`;
 }
+home();
 </script>
 </body>
 </html>
