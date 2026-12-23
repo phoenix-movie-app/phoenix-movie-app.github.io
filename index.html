@@ -67,8 +67,30 @@ b.innerHTML=`<button onclick="document.getElementById('box').style.display='none
 <button class="big" onclick="window.open('https://www.youtube.com/results?search_query='+encodeURIComponent('${d.original_title} trailer'))">▶ مشاهدة الإعلان</button>
 <button class="big" onclick="luck()">🎲 لا، فيلم تاني</button>
 <p>${d.overview||"لا يوجد وصف"}</p>`;
+
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<button onclick="loginPi()" style="background:#f5c518;color:#000">تسجيل دخول Pi</button>
+<button onclick="showAd()">📺 إعلان</button>
+<div id="piStatus"></div>
+<script>
+async function loginPi(){
+  try{
+    Pi.init({version:"2.0",sandbox:false});
+    const auth=await Pi.authenticate(["username"],()=>{});
+    document.getElementById("piStatus").innerText="أهلا "+auth.user.username+" ✅";
+  }catch(e){
+    document.getElementById("piStatus").innerText="خطأ دخول: "+e.message;
+  }
 }
-home();
+async function showAd(){
+  try{
+    Pi.init({version:"2.0",sandbox:false});
+    const ready=await Pi.Ads.isAdReady("interstitial");
+    if(!ready.ready){await Pi.Ads.requestAd("interstitial");}
+    const res=await Pi.Ads.showAd("interstitial");
+    document.getElementById("piStatus").innerText="إعلان: "+JSON.stringify(res);
+  }catch(e){
+    document.getElementById("piStatus").innerText="خطأ إعلان: "+e.message;
+  }
+}
 </script>
-</body>
-</html>
